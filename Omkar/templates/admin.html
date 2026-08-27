@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OMKAR GRAPHICS | Graphics • Photo • Video</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}"></head>
+<body>
+<div class="loader" id="loader">
+<img alt="OMKAR" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231687FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237B3CFF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpolygon%20points%3D%2250%2C5%2095%2C27%2095%2C73%2050%2C95%205%2C73%205%2C27%22%20fill%3D%22%2308080D%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23A855F7%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22%231687FF%22%2F%3E%3C%2Fsvg%3E"/>
+<div><h1>OMKAR</h1><p>GRAPHICS • PHOTO • VIDEO</p></div>
+</div>
+<div class="scroll-progress" id="scrollProgress"></div>
+<nav class="navbar" id="navbar">
+<a class="nav-logo" data-page="page-home">
+<img alt="OMKAR GRAPHICS" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoSvg').style.display='block'" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231687FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237B3CFF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpolygon%20points%3D%2250%2C5%2095%2C27%2095%2C73%2050%2C95%205%2C73%205%2C27%22%20fill%3D%22%2308080D%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23A855F7%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22%231687FF%22%2F%3E%3C%2Fsvg%3E"/>
+<svg class="logo-img" id="logoSvg" style="display:none" viewbox="0 0 100 100"><polygon fill="none" points="50,5 95,27 95,73 50,95 5,73 5,27" stroke="#1687FF" stroke-width="5"></polygon><circle cx="50" cy="50" fill="none" r="15" stroke="#7B3CFF" stroke-width="5"></circle></svg>
+<div class="logo-text"><h3>OMKAR</h3><span>GRAPHICS • PHOTO • VIDEO</span></div>
+</a>
+<ul class="nav-links">
+<li><a class="active" data-page="page-home">HOME</a></li>
+<li><a class="" data-page="page-services">SERVICES</a></li>
+<li><a class="" data-page="page-pricing">PRICING</a></li>
+<li><a class="" data-page="page-about">ABOUT</a></li>
+<li><a class="" data-page="page-contact">CONTACT</a></li>
+</ul>
+<div class="nav-right">
+<div aria-label="Choose theme color" class="header-colors desktop-header-colors" id="headerColors"></div>
+<button class="theme-toggle" id="themeToggle"><svg fill="none" height="17" id="themeIcon" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="17"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg></button>
+<button class="nav-profile-btn" id="navProfileBtn" style="display:none;"><svg fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>PROFILE</span></button>
+<button class="nav-auth-btn" id="navAuthBtn"><svg fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>LOGIN</span></button>
+<button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</div>
+</nav>
+<div class="mobile-menu-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+<a class="active" data-page="page-home">HOME</a>
+<a class="" data-page="page-services">SERVICES</a>
+<a class="" data-page="page-pricing">PRICING</a>
+<a class="" data-page="page-about">ABOUT</a>
+<a class="" data-page="page-contact">CONTACT</a>
+<div class="menu-color-title">THEME COLOR</div>
+<div class="header-colors" id="mobileColors" style="margin-top:2px;justify-content:center;"></div>
+<button class="nav-profile-btn" id="mobileProfileBtn" style="margin-top:12px;justify-content:center;display:none;"><svg fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>PROFILE</span></button>
+<div class="mobile-auth-actions" id="mobileAuthActions"><button class="nav-auth-btn mobile-login-btn" id="mobileLoginBtn" type="button"><svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path></svg><span>LOGIN</span></button><button class="nav-auth-btn mobile-signup-btn" id="mobileSignupBtn" type="button"><svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M15 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8" cy="7" r="4"></circle><path d="M19 8v6M16 11h6"></path></svg><span>SIGN UP</span></button></div>
+</div>
+<main>
+<div class="page active" id="page-home">
+<section class="hero" id="home">
+<div class="hero-bg" id="heroBg"></div>
+<div class="hero-left">
+<div class="hero-small"><div class="line"></div><p data-key="hero_small">WE CREATE.</p></div>
+<h1 class="hero-title"><span class="gradient-text" data-key="hero_title">OMKAR GRAPHICS</span></h1>
+<p class="hero-services-text"><span>Graphics Design</span> • <span>Photo Editing</span> • <span>Video Editing</span></p>
+<p class="hero-desc" data-key="hero_desc">Creative designs. Professional edits. Powerful videos. Everything you need to stand out from the crowd.</p>
+<div class="hero-buttons">
+<a class="btn-primary" data-page="page-services"><span>VIEW SERVICES →</span></a>
+<a class="btn-secondary" href="https://wa.me/918263947715" target="_blank"><svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"></path></svg>CONTACT US</a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="hero-visual-glow"></div>
+<div class="hero-monitor">
+<div class="monitor-screen">
+<div class="screen-bg"></div>
+<div class="screen-center">
+<img alt="OMKAR Logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231687FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237B3CFF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpolygon%20points%3D%2250%2C5%2095%2C27%2095%2C73%2050%2C95%205%2C73%205%2C27%22%20fill%3D%22%2308080D%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23A855F7%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22%231687FF%22%2F%3E%3C%2Fsvg%3E"/>
+</div>
+</div>
+<div class="monitor-stand"></div>
+</div>
+<div class="floating-card card-1"><div class="fc-icon"><svg fill="none" height="13" stroke="white" stroke-width="2" viewbox="0 0 24 24" width="13"><path d="M12 19l7-7 3 3-7 7-3-3z"></path></svg></div><div class="fc-text"><strong>Design</strong><span>Photoshop</span></div></div>
+<div class="floating-card card-2"><div class="fc-icon"><svg fill="none" height="13" stroke="white" stroke-width="2" viewbox="0 0 24 24" width="13"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect height="14" rx="2" width="15" x="1" y="5"></rect></svg></div><div class="fc-text"><strong>Video</strong><span>Premiere</span></div></div>
+<div class="floating-card card-3"><div class="fc-icon"><svg fill="none" height="13" stroke="white" stroke-width="2" viewbox="0 0 24 24" width="13"><circle cx="12" cy="12" r="10"></circle></svg></div><div class="fc-text"><strong>FX</strong><span>After FX</span></div></div>
+</div>
+</section>
+<div class="hero-services-bar reveal" id="heroServicesBar">
+<div class="hsb-card" data-page="page-services"><div class="hsb-icon"><svg fill="none" height="24" stroke="#1687FF" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><circle cx="11" cy="11" r="2"></circle></svg></div><div class="hsb-text"><h4>GRAPHICS DESIGN</h4><p>Creative &amp; Unique Designs</p></div></div>
+<div class="hsb-card" data-page="page-services"><div class="hsb-icon"><svg fill="none" height="24" stroke="#1687FF" stroke-width="2" viewbox="0 0 24 24" width="24"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg></div><div class="hsb-text"><h4>PHOTO EDITING</h4><p>Professional Retouch</p></div></div>
+<div class="hsb-card" data-page="page-services"><div class="hsb-icon"><svg fill="none" height="24" stroke="#1687FF" stroke-width="2" viewbox="0 0 24 24" width="24"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect height="14" rx="2" width="15" x="1" y="5"></rect></svg></div><div class="hsb-text"><h4>VIDEO EDITING</h4><p>Cinematic Edits</p></div></div>
+<div class="hsb-card" data-page="page-services"><div class="hsb-icon"><svg fill="none" height="24" stroke="#1687FF" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div><div class="hsb-text"><h4>WEDDING DESIGN</h4><p>Beautiful Memories</p></div></div>
+</div>
+<section class="stats reveal" id="statsSection">
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-number" data-target="500">0</div><div class="stat-label">Happy Clients</div></div>
+<div class="stat-card"><div class="stat-number" data-target="1200">0</div><div class="stat-label">Projects Completed</div></div>
+<div class="stat-card"><div class="stat-number" data-target="5">0</div><div class="stat-label">Years Experience</div></div>
+<div class="stat-card"><div class="stat-number" data-target="100">0</div><div class="stat-label">Satisfaction</div></div>
+</div>
+</section>
+<section class="reveal" id="reviewsSection">
+<div class="section-header"><div><div class="section-small">TESTIMONIALS</div><h2 class="section-title">Client Reviews</h2></div></div>
+<div class="reviews-slider" id="reviewsSlider">
+<div class="reviews-track" id="reviewsTrack">
+<div class="review-card"><div class="review-stars"><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div><p class="review-text">"Professional work and amazing editing quality. The thumbnails and posters exceeded my expectations!"</p><div class="review-author"><div class="review-avatar">R</div><div class="review-info"><h5>Rahul Sharma</h5><span>YouTuber</span></div></div></div>
+<div class="review-card"><div class="review-stars"><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div><p class="review-text">"Incredible photo editing work! My wedding photos look absolutely stunning. Highly recommended!"</p><div class="review-author"><div class="review-avatar">P</div><div class="review-info"><h5>Priya Patel</h5><span>Bride</span></div></div></div>
+<div class="review-card"><div class="review-stars"><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div><p class="review-text">"The video editing was cinematic and professional. My YouTube channel grew significantly after!"</p><div class="review-author"><div class="review-avatar">A</div><div class="review-info"><h5>Amit Kumar</h5><span>Creator</span></div></div></div>
+<div class="review-card"><div class="review-stars"><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div><p class="review-text">"Best graphics designer I've worked with. Fast delivery and creative designs every single time!"</p><div class="review-author"><div class="review-avatar">S</div><div class="review-info"><h5>Sneha Reddy</h5><span>Business Owner</span></div></div></div>
+</div>
+<div class="reviews-nav">
+<button class="review-arrow" id="reviewPrev"><svg fill="none" height="17" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="17"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg></button>
+<div class="reviews-dots" id="reviewDots"></div>
+<button class="review-arrow" id="reviewNext"><svg fill="none" height="17" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="17"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
+</section>
+<section class="cta reveal" id="ctaSection">
+<div class="cta-content">
+<div class="cta-small">HAVE A PROJECT?</div>
+<h2 class="cta-title"><span class="gradient-text" data-key="cta_title">LET'S CREATE SOMETHING AMAZING.</span></h2>
+<p class="cta-subtitle" data-key="cta_subtitle">Your Idea + Our Creativity = Unbeatable Result</p>
+<a class="cta-btn" href="https://wa.me/918263947715" target="_blank"><svg fill="currentColor" height="17" viewbox="0 0 24 24" width="17"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"></path></svg>CONTACT NOW</a>
+</div>
+</section>
+</div>
+<div class="page" id="page-services">
+<section id="services">
+<div class="section-header"><div><div class="section-small">WHAT WE DO</div><h2 class="section-title">Our Services</h2></div></div>
+<div class="services-grid" id="services-container"></div>
+</section>
+</div>
+<div class="page" id="page-pricing">
+<section id="pricing">
+<div class="section-header"><div><div class="section-small">OUR PRICING</div><h2 class="section-title">Best Packages</h2></div></div>
+<div class="pricing-grid" id="pricingGrid"></div>
+<p class="pricing-note">Need something different? <span>CUSTOM PACKAGES AVAILABLE</span></p>
+</section>
+</div>
+<div class="page" id="page-about">
+<section id="about">
+<div class="about-grid">
+<div class="about-text">
+<div class="section-small">ABOUT OMKAR</div>
+<h2 class="section-title" data-key="about_title" style="margin-bottom:16px;">Turning Ideas Into Visuals.</h2>
+<p data-key="about_p1">OMKAR GRAPHICS is a creative studio focused on professional graphics design, photo editing and video editing. We bring your vision to life with stunning visuals that captivate and impress.</p>
+<p data-key="about_p2">With years of experience and a passion for creativity, we deliver premium quality work that helps brands and individuals stand out. Every project is crafted with precision, creativity, and attention to detail.</p>
+<div class="about-skill-bars" id="aboutSkills">
+<div class="skill-bar"><div class="skill-bar-header"><span>Photoshop</span><span>90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90%"></div></div></div>
+<div class="skill-bar"><div class="skill-bar-header"><span>Premiere Pro</span><span>90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90%"></div></div></div>
+<div class="skill-bar"><div class="skill-bar-header"><span>After Effects</span><span>85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85%"></div></div></div>
+<div class="skill-bar"><div class="skill-bar-header"><span>Graphic Design</span><span>95%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="95%"></div></div></div>
+</div>
+</div>
+<div class="about-visual"><div class="about-circle"><div class="about-circle-inner"><svg fill="none" height="45" stroke="#1687FF" stroke-width="1.5" viewbox="0 0 24 24" width="45"><circle cx="12" cy="12" r="3"></circle><path d="M3 7h3l2-3h8l2 3h3v13H3z"></path></svg></div></div></div>
+</div>
+</section>
+<section id="why">
+<div class="section-header"><div><div class="section-small">WHY CHOOSE OMKAR</div><h2 class="section-title">Why Choose Us</h2></div></div>
+<div class="why-grid">
+<div class="why-card"><div class="why-icon"><svg fill="none" height="24" stroke="#1687FF" stroke-width="2" viewbox="0 0 24 24" width="24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div><h4>CREATIVE QUALITY</h4><p>Premium creative work that stands out.</p></div>
+<div class="why-card"><div class="why-icon"><svg fill="none" height="24" stroke="#1687FF" stroke-width="2" viewbox="0 0 24 24" width="24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div><h4>FAST DELIVERY</h4><p>Quick turnaround without compromising quality.</p></div>
+<div class="why-card"><div class="why-icon"><svg fill="none" height="24" stroke="#1687FF" stroke-width="2" viewbox="0 0 24 24" width="24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><line x1="8" x2="16" y1="21" y2="21"></line></svg></div><h4>MODERN EDITING</h4><p>Latest tools and techniques for results.</p></div>
+<div class="why-card"><div class="why-icon"><svg fill="none" height="24" stroke="#1687FF" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div><h4>CLIENT FOCUSED</h4><p>Your satisfaction is our priority.</p></div>
+</div>
+</section>
+</div>
+<div class="page" id="page-contact">
+<section id="contact">
+<div class="section-header"><div><div class="section-small">GET IN TOUCH</div><h2 class="section-title" data-key="contact_title">Let's Work Together</h2></div></div>
+<div class="contact-grid">
+<div>
+<div class="contact-info-card">
+<h4>Contact Information</h4>
+<a class="contact-item" href="https://wa.me/918263947715" target="_blank"><div class="contact-item-icon"><svg fill="#1687FF" height="17" viewbox="0 0 24 24" width="17"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"></path></svg></div><div class="contact-item-info"><span>WhatsApp</span><p>8263947715</p></div></a>
+<a class="contact-item" href="https://www.instagram.com/omkar_graphics_photography/" target="_blank"><div class="contact-item-icon"><svg fill="none" height="17" stroke="#1687FF" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="20" rx="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path></svg></div><div class="contact-item-info"><span>Instagram</span><p>@omkar_graphics_photography</p></div></a>
+<a class="contact-item" href="mailto:birajdaromkar725@gmail.com"><div class="contact-item-icon"><svg fill="none" height="17" stroke="#1687FF" stroke-width="2" viewbox="0 0 24 24" width="17"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div><div class="contact-item-info"><span>Email</span><p>birajdaromkar725@gmail.com</p></div></a>
+<div class="contact-item"><div class="contact-item-icon"><svg fill="none" height="17" stroke="#1687FF" stroke-width="2" viewbox="0 0 24 24" width="17"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div><div class="contact-item-info"><span>Country</span><p>India</p></div></div>
+</div>
+</div>
+<div class="contact-form">
+<div class="form-success" id="formSuccess">✓ Message sent successfully!</div>
+<form id="contactForm">
+<div class="form-row">
+<div class="form-group"><label>Name *</label><input id="name" placeholder="Your Name" type="text"/><div class="form-error" id="nameError">Please enter your name</div></div>
+<div class="form-group"><label>Phone *</label><input id="phone" placeholder="Your Phone" type="tel"/><div class="form-error" id="phoneError">Please enter your phone</div></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label>Email</label><input id="email" placeholder="Your Email" type="email"/></div>
+<div class="form-group"><label>Service</label><select id="service"><option value="">Select Service</option><option>Graphics Design</option><option>Photo Editing</option><option>Video Editing</option><option>Thumbnail Design</option><option>Logo Design</option><option>Poster Design</option><option>Other</option></select></div>
+</div>
+<div class="form-group"><label>Project Details *</label><textarea id="message" placeholder="Tell us about your project..."></textarea><div class="form-error" id="messageError">Please enter project details</div></div>
+<button class="submit-btn" type="submit">SEND MESSAGE</button>
+</form>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="footer">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="nav-logo" data-page="page-home">
+<img alt="OMKAR" class="logo-img" onerror="this.style.display=\'none\'" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231687FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237B3CFF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpolygon%20points%3D%2250%2C5%2095%2C27%2095%2C73%2050%2C95%205%2C73%205%2C27%22%20fill%3D%22%2308080D%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23A855F7%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22%231687FF%22%2F%3E%3C%2Fsvg%3E"/>
+<div class="logo-text"><h3>OMKAR</h3><span>GRAPHICS • PHOTO • VIDEO</span></div>
+</a>
+<p>OMKAR GRAPHICS is a premium creative studio specializing in graphics design, photo editing, and video editing. We create. You impress.</p>
+<div class="footer-social">
+<a href="https://www.instagram.com/omkar_graphics_photography/" target="_blank"><svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15"><rect height="20" rx="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path></svg></a>
+<a href="https://wa.me/918263947715" target="_blank"><svg fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"></path></svg></a>
+<a href="mailto:birajdaromkar725@gmail.com"><svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+</div>
+</div>
+<div class="footer-col"><h5>Quick Links</h5><ul><li><a data-page="page-home">Home</a></li><li><a data-page="page-services">Services</a></li><li><a data-page="page-pricing">Pricing</a></li><li><a data-page="page-about">About</a></li><li><a data-page="page-contact">Contact</a></li></ul></div>
+<div class="footer-col"><h5>Services</h5><ul><li><a data-page="page-services">Graphics Design</a></li><li><a data-page="page-services">Photo Editing</a></li><li><a data-page="page-services">Video Editing</a></li><li><a data-page="page-services">Wedding Design</a></li></ul></div>
+<div class="footer-col"><h5>Contact</h5><ul><li><a href="https://wa.me/918263947715" target="_blank">WhatsApp: 8263947715</a></li><li><a href="https://www.instagram.com/omkar_graphics_photography/" target="_blank">Instagram</a></li><li><a href="mailto:birajdaromkar725@gmail.com">Email</a></li><li><a>India</a></li></ul></div>
+</div>
+<div class="footer-bottom"><div>© 2026 <span>OMKAR GRAPHICS</span>. All Rights Reserved.</div><div>Design by <span><strong class="designer-credit">ASHOK RATHOD</strong></span></div></div>
+</footer>
+<button class="scroll-top" id="scrollTop"><svg fill="none" height="17" stroke="white" stroke-width="2" viewbox="0 0 24 24" width="17"><path d="M18 15l-6-6-6 6"></path></svg></button>
+<button class="admin-login-btn" id="adminLoginBtn"><svg fill="none" height="17" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="11" rx="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></button>
+<!-- AUTH MODAL -->
+<div class="auth-modal" id="authModal">
+<div class="auth-box">
+<button class="auth-close" id="authClose"><svg fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
+<h2 id="authTitle">LOGIN</h2>
+<p class="auth-sub" id="authSub">Welcome back! Please enter your details.</p>
+<div class="admin-form-group"><label>Email</label><input id="authEmail" placeholder="Enter Email" type="email"/></div>
+<div class="admin-form-group auth-password-wrap"><label>Password</label><div class="password-field"><input id="authPass" placeholder="Enter Password" type="password" autocomplete="current-password"/><button type="button" class="password-eye" id="authPassToggle" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+<button class="auth-btn" id="authSubmit">LOGIN</button>
+<div class="auth-error" id="authError">Invalid credentials!</div>
+<div class="auth-toggle" id="authToggle">Don't have an account? <span id="authToggleText">Sign Up</span></div>
+</div>
+</div>
+<!-- PROFILE MODAL -->
+<div class="profile-modal" id="profileModal">
+<div class="profile-box">
+<button class="profile-close" id="profileClose"><svg fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
+<h2>MY PROFILE</h2>
+<p class="profile-sub">Update your profile photo and details</p>
+<div class="profile-photo-section">
+<div class="profile-photo-preview" id="profilePhotoPreview"><span class="placeholder">U</span></div>
+<label class="profile-photo-upload">UPLOAD PHOTO
+        <input accept="image/*" id="profilePhotoInput" type="file"/>
+</label>
+</div>
+<div class="admin-form-group"><label>Display Name</label><input id="profileName" placeholder="Your Name" type="text"/></div>
+<div class="admin-form-group"><label>Bio</label><textarea id="profileBio" placeholder="Tell about yourself..." rows="3"></textarea></div>
+<div class="admin-form-group"><label>Email</label><input id="profileEmail" readonly="" style="opacity:0.6" type="email"/></div>
+<button class="profile-save-btn" id="profileSaveBtn">SAVE PROFILE</button>
+</div>
+</div>
+<!-- ADMIN DASHBOARD -->
+<div class="admin-dashboard" id="adminDashboard">
+<div class="admin-header"><h2>Website Content Manager</h2><button class="admin-close-btn" id="adminCloseBtn">Close</button></div>
+<div class="admin-body">
+<div class="admin-sidebar">
+<button class="active" data-admin-section="admin-section-text">Edit Text</button>
+<button data-admin-section="admin-section-banner">Header Banner</button>
+<button data-admin-section="admin-section-site-images">Website Images</button>
+<button data-admin-section="admin-section-pricing">Best Packages</button>
+<button data-admin-section="admin-section-graphics">Graphics Design</button>
+<button data-admin-section="admin-section-photo">Photo Editing</button>
+<button data-admin-section="admin-section-video">Video Editing</button>
+<button data-admin-section="admin-section-wedding">Wedding Design</button>
+<button data-admin-section="admin-section-colors">Manage Colors</button>
+<button data-admin-section="admin-section-profiles">User Profiles</button>
+<button data-admin-section="admin-section-messages">View Messages</button>
+<button data-admin-section="admin-section-reviews">Client Reviews</button>
+<button id="adminLogoutBtn" style="margin-top:auto;color:#ff4466;border-color:rgba(255,68,102,0.3);">Logout</button>
+</div>
+<div class="admin-content">
+<div class="admin-section active" id="admin-section-text">
+<h3>Edit Website Text</h3>
+<p class="admin-desc">Update text content. Changes appear live after saving.</p>
+<div class="visibility-box">
+<h4>Section Visibility (Hide / Unhide)</h4>
+<div style="display:flex;flex-wrap:wrap;">
+<label><input checked="" id="vis_herobar" type="checkbox"/> Hero Services Bar</label>
+<label><input checked="" id="vis_stats" type="checkbox"/> Stats Section</label>
+<label><input checked="" id="vis_reviews" type="checkbox"/> Reviews Section</label>
+<label><input checked="" id="vis_cta" type="checkbox"/> CTA Section</label>
+<label><input checked="" id="vis_skills" type="checkbox"/> About Skills</label>
+</div>
+</div>
+<div class="admin-form-group"><label>Hero Small Text (e.g., WE CREATE.)</label><input id="edit_hero_small" placeholder="WE CREATE." type="text"/></div>
+<div class="admin-form-group"><label>Hero Title</label><input id="edit_hero_title" placeholder="OMKAR GRAPHICS" type="text"/></div>
+<div class="admin-form-group"><label>Hero Description</label><textarea id="edit_hero_desc" rows="3"></textarea></div>
+<div class="admin-form-group"><label>About Title</label><input id="edit_about_title" type="text"/></div>
+<div class="admin-form-group"><label>About Paragraph 1</label><textarea id="edit_about_p1" rows="3"></textarea></div>
+<div class="admin-form-group"><label>About Paragraph 2</label><textarea id="edit_about_p2" rows="3"></textarea></div>
+<div class="admin-form-group"><label>CTA Title (Let's Create...)</label><input id="edit_cta_title" placeholder="LET'S CREATE SOMETHING AMAZING." type="text"/></div>
+<div class="admin-form-group"><label>CTA Subtitle (Your Idea...)</label><input id="edit_cta_subtitle" placeholder="Your Idea + Our Creativity = Unbeatable Result" type="text"/></div>
+<div class="admin-form-group"><label>Contact Title (Let's Work Together)</label><input id="edit_contact_title" placeholder="Let's Work Together" type="text"/></div>
+<div class="admin-form-group">
+<label>Service Category Names</label>
+<input id="edit_service_cat0" placeholder="GRAPHICS DESIGN" type="text"/>
+<input id="edit_service_cat1" placeholder="PHOTO EDITING" style="margin-top:8px;" type="text"/>
+<input id="edit_service_cat2" placeholder="VIDEO EDITING" style="margin-top:8px;" type="text"/>
+<input id="edit_service_cat3" placeholder="WEDDING DESIGN" style="margin-top:8px;" type="text"/>
+<small style="display:block;margin-top:7px;color:var(--muted);">These names are also used as the service section headings.</small>
+<div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;">
+<input id="new_service_category" placeholder="New category name" style="flex:1;min-width:180px;" type="text"/>
+<button class="admin-save-btn" id="addServiceCategoryBtn" type="button">+ ADD CATEGORY</button>
+</div>
+<div id="serviceCategoryList" style="margin-top:10px;"></div>
+</div>
+<button class="admin-save-btn" id="saveTextBtn">Save Text Changes</button>
+</div>
+<div class="admin-section" id="admin-section-banner">
+<h3>Header Banner</h3>
+<p class="admin-desc">Upload a background image for the Hero (Home) section. It will appear with a dark overlay for text readability.</p>
+<div id="adminBannerPreview"><div class="img-overlay"><span>Banner Preview</span></div></div>
+<input accept="image/*" id="adminBannerInput" style="margin-bottom:10px;" type="file"/>
+<button class="admin-save-btn" id="removeBannerBtn" style="background:rgba(255,68,102,0.2);color:#ff4466;border:1px solid rgba(255,68,102,0.3);">Remove Banner</button>
+</div>
+<div class="admin-section" id="admin-section-site-images">
+<h3>Website Images / Logos</h3>
+<p class="admin-desc">Change every fixed website photo or logo without editing code. Upload an image or paste an image URL, then save it to SQLite database.</p>
+<div class="admin-static-images-toolbar">
+<button class="admin-add-item-btn" id="reloadSiteImagesBtn" type="button">↻ REFRESH IMAGES</button>
+<span class="admin-static-images-note">Service photos/videos are managed inside their own service tabs.</span>
+</div>
+<div id="adminStaticImagesList"></div>
+<button class="admin-save-btn" id="saveStaticImagesBtn" type="button">SAVE WEBSITE IMAGES</button>
+</div>
+<div class="admin-section" id="admin-section-pricing">
+<h3>Best Packages</h3>
+<p class="admin-desc">Edit pricing card details. Use commas to separate features.</p>
+<div id="adminPricingList"></div>
+<button class="admin-save-btn" id="savePricingBtn">Save Packages</button>
+</div>
+<div class="admin-section" id="admin-section-graphics"><h3>Graphics Design</h3><p class="admin-desc">Edit design name, description, and each Photo/Video price separately. Images/Videos are saved in SQLite database (not Storage).</p><button class="admin-add-item-btn" data-cat="0">+ ADD NEW ITEM</button><div id="admin-items-0"></div><button class="admin-save-btn" data-save-cat="0">SAVE GRAPHICS DESIGN TO DATABASE</button></div>
+<div class="admin-section" id="admin-section-photo"><h3>Photo Editing</h3><p class="admin-desc">Edit design name, description, and each Photo/Video price separately. Images/Videos are saved in SQLite database (not Storage).</p><button class="admin-add-item-btn" data-cat="1">+ ADD NEW ITEM</button><div id="admin-items-1"></div><button class="admin-save-btn" data-save-cat="1">SAVE PHOTO EDITING TO DATABASE</button></div>
+<div class="admin-section" id="admin-section-video"><h3>Video Editing</h3><p class="admin-desc">Edit design name, description, and each Photo/Video price separately. Images/Videos are saved in SQLite database (not Storage).</p><button class="admin-add-item-btn" data-cat="2">+ ADD NEW ITEM</button><div id="admin-items-2"></div><button class="admin-save-btn" data-save-cat="2">SAVE VIDEO EDITING TO DATABASE</button></div>
+<div class="admin-section" id="admin-section-wedding"><h3>Wedding Design</h3><p class="admin-desc">Edit design name, description, and each Photo/Video price separately. Images/Videos are saved in SQLite database (not Storage).</p><button class="admin-add-item-btn" data-cat="3">+ ADD NEW ITEM</button><div id="admin-items-3"></div><button class="admin-save-btn" data-save-cat="3">SAVE WEDDING DESIGN TO DATABASE</button></div>
+<div class="admin-section" id="admin-section-colors">
+<h3>Manage Colors</h3>
+<p class="admin-desc">Edit, Add, Delete, Hide/Unhide the theme colors shown in header.</p>
+<button class="admin-add-item-btn" id="addColorBtn" style="margin-bottom:15px;">+ ADD NEW COLOR</button>
+<div class="admin-color-list" id="adminColorList"></div>
+<button class="admin-save-btn" id="saveColorsBtn">Save Colors</button>
+</div>
+<div class="admin-section" id="admin-section-credentials"><h3>Admin Login Details</h3><p class="admin-desc">Change the admin email and password. Saved securely in SQLite.</p><div class="admin-form-group"><label>Current Admin Password</label><input id="adminCurrentPassword" type="password" placeholder="Current password" autocomplete="current-password"></div><div class="admin-form-group"><label>New Admin Email</label><input id="adminNewEmail" type="email" placeholder="admin@example.com" autocomplete="email"></div><div class="admin-form-group"><label>New Admin Password</label><div class="password-field"><input id="adminNewPassword" type="password" placeholder="Minimum 6 characters" autocomplete="new-password"><button type="button" class="password-eye" id="adminNewPasswordToggle" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div><button class="admin-save-btn" id="saveAdminCredentialsBtn" type="button">SAVE ADMIN LOGIN</button><div id="adminCredentialsStatus" class="admin-credentials-status"></div></div>
+<div class="admin-section" id="admin-section-profiles"><h3>User Profiles</h3><p class="admin-desc">All registered user profiles.</p><button class="admin-add-item-btn" id="refreshProfilesBtn" type="button">↻ REFRESH PROFILES</button><div class="user-profile-list" id="userProfileList"><p>Open this tab to load profiles.</p></div></div>
+<div class="admin-section" id="admin-section-reviews">
+<h3>Client Reviews</h3>
+<p class="admin-desc">Add, edit or remove client reviews. Changes appear live on the website.</p>
+<div id="adminReviewsList"></div>
+<button class="admin-save-btn" id="addReviewBtn" type="button">+ ADD CLIENT REVIEW</button>
+<button class="admin-save-btn" id="saveReviewsBtn" style="margin-left:8px;" type="button">SAVE REVIEWS</button>
+</div>
+<div class="admin-section" id="admin-section-messages"><h3>Contact Messages</h3><p class="admin-desc">Messages from contact form. Click reply to contact them directly.</p><button class="admin-add-item-btn" id="refreshMessagesBtn" type="button">↻ REFRESH MESSAGES</button><div class="messages-list" id="messagesList"><p>Open this tab to load messages.</p></div></div>
+</div>
+</div>
+</div>
+<!-- SERVICE MODAL -->
+<div class="service-modal" id="serviceModal">
+<div class="service-modal-content">
+<button class="service-modal-close" id="serviceModalClose"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
+<h2 id="serviceModalTitle">Service Details</h2>
+<div class="service-modal-gallery" id="serviceModalGallery"></div>
+<div class="monthly-package-banner" id="monthlyPackageBanner" style="display:none;"><p>✦ MONTHLY PACKAGE AVAILABLE ✦</p></div>
+</div>
+</div>
+<script src="{{ url_for('static', filename='js/data.js') }}?v=20260827-final"></script><script src="{{ url_for('static', filename='js/app.js') }}?v=20260827-final"></script></body>
+</html>
